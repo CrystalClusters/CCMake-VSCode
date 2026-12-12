@@ -72,6 +72,9 @@
           },
           "patterns": [
             {
+              "include": "#builtin-expressions"
+            },
+            {
               "name": "support.function.builtin.ccmake.mc",
               "match": "\\b(?:ref|find)\\b"
             },

@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 
 import { spawnSync } from "node:child_process";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const vsixPath = join(repositoryRoot, "ccmake-language-support-0.1.0.vsix");
+const packageJson = JSON.parse(readFileSync(join(repositoryRoot, "package.json"), "utf8"));
+const vsixPath = join(repositoryRoot, `ccmake-language-support-${packageJson.version}.vsix`);
 const fixtures = [
-  join(repositoryRoot, "test", "fixtures", "mc", "basic.mc"),
-  join(repositoryRoot, "test", "fixtures", "mk", "basic.mk"),
+  join(repositoryRoot, "test", "fixtures", "mc", "grammar.mc"),
+  join(repositoryRoot, "test", "fixtures", "mk", "grammar.mk"),
 ];
 
 const args = process.argv.slice(2);

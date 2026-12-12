@@ -1,0 +1,17 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 192" width="288" height="192">
+	<title>Flag&amp;Logo</title>
+	<defs>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp1">
+			<path d="m0 0h288v192h-288z"/>
+		</clipPath>
+	</defs>
+	<style>
+		.s0 { fill: #000000 }
+	</style>
+	<g id="xd page" clip-path="url(#cp1)">
+		<g id="组合 1">
+			<path id="矩形 2" class="s0" d="m152 32v102l-15 26v-128z"/>
+			<path id="矩形 3" class="s0" d="m165 66l15 15h-64v-15z"/>
+		</g>
+	</g>
+</svg>

@@ -36,5 +36,9 @@
       "close": "\""
     }
   ],
-  "wordPattern": "(?:-?[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?|[A-Za-z_][A-Za-z0-9_]*)"
+  "wordPattern": "(?:-?[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?|[A-Za-z_][A-Za-z0-9_]*)",
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*.*(?:\\{|\\[)\\s*(?://.*)?$",
+    "decreaseIndentPattern": "^\\s*(?:\\}|\\])"
+  }
 }
