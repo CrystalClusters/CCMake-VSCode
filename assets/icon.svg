@@ -2,20 +2,23 @@
   <title>CCMake Language Support</title>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a2233"/>
-      <stop offset="1" stop-color="#145868"/>
+      <stop offset="0" stop-color="#081d2d"/>
+      <stop offset="1" stop-color="#135365"/>
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="120" height="120" rx="24" fill="url(#background)" stroke="#4be2cd" stroke-opacity=".67" stroke-width="2"/>
-  <path d="M82 14 116 36 91 61 58 38Z" fill="#51ebd6" fill-opacity=".45"/>
-  <path d="M92 50 119 66 99 91 74 70Z" fill="#84f4e4" fill-opacity=".35"/>
-  <g transform="translate(44 24) scale(.64) translate(-116 -32)" fill="#ffffff" fill-opacity=".18">
-    <path d="m152 32v102l-15 26v-128z"/>
-    <path d="m165 66l15 15h-64v-15z"/>
+  <rect x="4" y="4" width="120" height="120" rx="24"
+        fill="url(#background)"
+        stroke="#4be2cd" stroke-opacity=".7" stroke-width="2"/>
+  <g transform="translate(7 0)">
+    <g transform="translate(19 31) scale(.50) translate(-116 -32)" fill="#ffffff">
+      <path d="m152 32v102l-15 26v-128z"/>
+      <path d="m165 66l15 15h-64v-15z"/>
+    </g>
+    <text x="54" y="59" fill="#ffffff"
+          font-family="Segoe UI, Arial, sans-serif"
+          font-size="34" font-weight="700" letter-spacing="-2">CC</text>
+    <text x="55" y="82" fill="#51ebd6"
+          font-family="Segoe UI, Arial, sans-serif"
+          font-size="12" font-weight="700" letter-spacing="3">MAKE</text>
   </g>
-  <g transform="translate(42 22) scale(.64) translate(-116 -32)" fill="#ffffff">
-    <path d="m152 32v102l-15 26v-128z"/>
-    <path d="m165 66l15 15h-64v-15z"/>
-  </g>
-  <path d="M42 113H80" fill="none" stroke="#51ebd6" stroke-linecap="round" stroke-width="5"/>
 </svg>

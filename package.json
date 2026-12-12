@@ -2,7 +2,7 @@
   "name": "ccmake-language-support",
   "displayName": "CCMake Language Support",
   "description": "VS Code language support for the CCMake MC configuration and MK build-script languages.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "publisher": "CrystalClusters",
   "license": "GPL-3.0-only",
   "engines": {
@@ -106,13 +106,15 @@
     "check-types": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint . && prettier --check \"**/*.{cjs,js,mjs,ts,json,md,yml,yaml}\" \"!**/.vscode-test/**\" --ignore-path .prettierignore",
     "format": "prettier --write \"**/*.{cjs,js,mjs,ts,json,md,yml,yaml}\" \"!**/.vscode-test/**\" --ignore-path .prettierignore",
+    "icon": "node scripts/generate-icon.mjs",
     "manual-test": "node scripts/manual-test.mjs",
     "pretest": "npm run compile",
     "test": "node --test test/grammar/*.test.cjs test/integration/*.test.cjs",
-    "package": "npm run compile && node scripts/package-extension.mjs"
+    "package": "npm run compile && npm run icon && node scripts/package-extension.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^22.0.0",
     "@types/vscode": "1.90.0",
     "@vscode/vsce": "^4.1.1",

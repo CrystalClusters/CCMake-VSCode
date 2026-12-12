@@ -2,7 +2,7 @@
 
 All notable changes to CCMake Language Support are documented in this file.
 
-## [0.1.0] - 2026-12-12
+## [1.0.0] - 2026-12-12
 
 ### Added
 

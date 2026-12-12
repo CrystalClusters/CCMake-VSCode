@@ -8,7 +8,7 @@
 
 本项目以 VSCode 插件形式提供该脚本语言在 VSCode 上的语法支持。
 
-CCMake Language Support 为 CCMake 的两种独立语言提供 VS Code 语言注册、词法级 TextMate 高亮、语言配置和代码片段。当前 `0.1.0` 版本不包含 LSP、语义分析、编译器诊断、自动补全或构建执行功能。
+CCMake Language Support 为 CCMake 的两种独立语言提供 VS Code 语言注册、词法级 TextMate 高亮、语言配置和代码片段。当前 `1.0.0` 版本不包含 LSP、语义分析、编译器诊断、自动补全或构建执行功能。
 
 ## 支持的语言
 
@@ -21,11 +21,11 @@ MC 和 MK 的语言配置、语法和行为彼此独立。MC 是声明式配置�
 
 ## 安装
 
-当前 `0.1.0` 尚未发布到 Visual Studio Marketplace。可先通过生成的 VSIX 安装：
+当前 `1.0.0` 尚未发布到 Visual Studio Marketplace。可先通过生成的 VSIX 安装：
 
 ```bash
 npm run package
-code --install-extension ccmake-language-support-0.1.0.vsix
+code --install-extension ccmake-language-support-1.0.0.vsix
 ```
 
 安装后不需要 Extension Development Host，普通 VS Code 窗口即可加载 MC/MK grammar、语言配置和 snippets。要求 VS Code `>=1.90.0`。

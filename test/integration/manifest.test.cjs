@@ -17,7 +17,7 @@ test("manifest exposes the expected identity and supported VS Code range", () =>
   assert.equal(packageJson.name, "ccmake-language-support");
   assert.equal(packageJson.displayName, "CCMake Language Support");
   assert.equal(packageJson.publisher, "CrystalClusters");
-  assert.equal(packageJson.version, "0.1.0");
+  assert.equal(packageJson.version, "1.0.0");
   assert.equal(packageJson.engines.vscode, "^1.90.0");
   assert.equal(packageJson.license, "GPL-3.0-only");
   assert.equal(packageJson.icon, "./assets/icon.png");
@@ -122,8 +122,9 @@ test("manual test entry runs the pre-push script without being packaged", () => 
 test("VSIX filename is derived from package version in one place", () => {
   assert.equal(
     packageJson.scripts.package,
-    "npm run compile && node scripts/package-extension.mjs",
+    "npm run compile && npm run icon && node scripts/package-extension.mjs",
   );
+  assert.equal(packageJson.scripts.icon, "node scripts/generate-icon.mjs");
 
   const packageScript = fs.readFileSync(
     assertRepositoryFile("scripts/package-extension.mjs"),
