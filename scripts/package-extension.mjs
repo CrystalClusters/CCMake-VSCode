@@ -39,9 +39,9 @@ function runVsce() {
   }
 }
 
-function openZip() {
+function openZip(archivePath) {
   return new Promise((resolvePromise, rejectPromise) => {
-    yauzl.open(vsixPath, { lazyEntries: true }, (error, zipFile) => {
+    yauzl.open(archivePath, { lazyEntries: true }, (error, zipFile) => {
       if (error) {
         rejectPromise(error);
         return;
@@ -51,52 +51,64 @@ function openZip() {
   });
 }
 
-async function listArchiveEntries() {
-  const zipFile = await openZip();
-  return new Promise((resolvePromise, rejectPromise) => {
-    const entries = [];
-    zipFile.on("entry", (entry) => {
-      entries.push(entry.fileName);
-      zipFile.readEntry();
-    });
-    zipFile.on("end", () => resolvePromise(entries));
-    zipFile.on("error", rejectPromise);
-    zipFile.readEntry();
-  });
+function closeZip(zipFile) {
+  if (zipFile.isOpen) {
+    zipFile.close();
+  }
 }
 
-async function readArchiveEntry(entryName) {
-  const zipFile = await openZip();
+export async function listArchiveEntries(archivePath = vsixPath) {
+  const zipFile = await openZip(archivePath);
+  try {
+    const entries = [];
+    for await (const entry of zipFile.eachEntry()) {
+      entries.push(entry.fileName);
+    }
+    return entries;
+  } finally {
+    closeZip(zipFile);
+  }
+}
+
+function readEntryStream(zipFile, entry) {
   return new Promise((resolvePromise, rejectPromise) => {
-    zipFile.on("entry", (entry) => {
-      if (entry.fileName !== entryName) {
-        zipFile.readEntry();
+    zipFile.openReadStream(entry, (error, stream) => {
+      if (error) {
+        rejectPromise(error);
         return;
       }
-      zipFile.openReadStream(entry, (error, stream) => {
-        if (error) {
-          rejectPromise(error);
-          return;
-        }
-        const chunks = [];
-        stream.on("data", (chunk) => chunks.push(chunk));
-        stream.on("end", () => resolvePromise(Buffer.concat(chunks)));
-        stream.on("error", rejectPromise);
-      });
+
+      const chunks = [];
+      stream.on("data", (chunk) => chunks.push(chunk));
+      stream.once("end", () => resolvePromise(Buffer.concat(chunks)));
+      stream.once("error", rejectPromise);
     });
-    zipFile.on("error", rejectPromise);
-    zipFile.readEntry();
   });
 }
 
-async function verifyArchive() {
-  if (statSync(vsixPath).size === 0) {
+export async function readArchiveEntry(entryName, archivePath = vsixPath) {
+  const zipFile = await openZip(archivePath);
+  try {
+    for await (const entry of zipFile.eachEntry()) {
+      if (entry.fileName === entryName) {
+        return await readEntryStream(zipFile, entry);
+      }
+    }
+  } finally {
+    closeZip(zipFile);
+  }
+
+  throw new Error(`VSIX 缺少归档条目: ${entryName}`);
+}
+
+export async function verifyArchive(archivePath = vsixPath) {
+  if (statSync(archivePath).size === 0) {
     throw new Error("VSIX 文件为空");
   }
 
-  const entries = new Set(await listArchiveEntries());
+  const entries = new Set(await listArchiveEntries(archivePath));
   const packagedManifest = JSON.parse(
-    (await readArchiveEntry("extension/package.json")).toString("utf8"),
+    (await readArchiveEntry("extension/package.json", archivePath)).toString("utf8"),
   );
 
   const requiredEntries = new Set([
@@ -149,11 +161,15 @@ async function verifyArchive() {
   write(`VSIX 内容验证通过: ${entries.size} 个归档条目`);
 }
 
-try {
-  runVsce();
-  await verifyArchive();
-  write(`VSIX: ${vsixPath}`);
-} catch (error) {
-  process.stderr.write(`[package] ${error instanceof Error ? error.message : String(error)}\n`);
-  process.exitCode = 1;
+const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isMain) {
+  try {
+    runVsce();
+    await verifyArchive();
+    write(`VSIX: ${vsixPath}`);
+  } catch (error) {
+    process.stderr.write(`[package] ${error instanceof Error ? error.message : String(error)}\n`);
+    process.exitCode = 1;
+  }
 }

@@ -20,6 +20,11 @@ All notable changes to CCMake Language Support are documented in this file.
 - MC `ref`/`find` snippets now preserve literal `${...}` text correctly.
 - Both languages now define bracket-aware indentation rules.
 
+### Fixed
+
+- VSIX entry lookup now rejects explicitly when an archive entry is missing instead of waiting indefinitely.
+- ZIP metadata and entry streams are closed safely on both success and failure paths.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

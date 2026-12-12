@@ -99,6 +99,7 @@ npm test
 - VS Code 清单中的语言、grammar、配置和片段是否一一对应；
 - 编译后的扩展入口是否存在；
 - CI 是否包含手动触发、动态 VSIX 路径、类型检查、lint、测试和打包。
+- 异常 VSIX 缺少 `extension/package.json` 时是否快速失败、给出明确错误并释放 ZIP 文件句柄。
 
 命令行单独运行某个测试文件：
 

@@ -98,7 +98,7 @@ test/
 - TypeScript 编译：`tsc -p tsconfig.json`，输出到 `out/`。
 - 开发调试：`.vscode/launch.json` 启动 Extension Development Host。
 - 扩展打包：`@vscode/vsce` 依据 `.vscodeignore` 生成 VSIX。
-- `scripts/package-extension.mjs` 从 `package.json.version` 生成文件名，并使用 `yauzl` 直接读取 VSIX，验证运行资源和排除项。
+- `scripts/package-extension.mjs` 从 `package.json.version` 生成文件名，并使用 `yauzl` 直接读取 VSIX，验证运行资源和排除项；缺失 entry、遍历结束和错误路径都会明确 reject 并关闭归档句柄。
 - CI：Node.js 22 上执行类型检查、lint、真实 token 测试和打包，支持 push、PR 与 `workflow_dispatch` 手动触发；只上传构建产物，不发布。
 
 ## 未来 LSP 集成策略
