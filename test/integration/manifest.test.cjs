@@ -15,7 +15,7 @@ function assertRepositoryFile(relativePath) {
 
 test("manifest exposes the expected identity and supported VS Code range", () => {
   assert.equal(packageJson.name, "ccmake-language-support");
-  assert.equal(packageJson.displayName, "CCMake Language Support");
+  assert.equal(packageJson.displayName, "CCMake MC/MK Language Tools");
   assert.equal(packageJson.publisher, "CrystalClusters");
   assert.equal(packageJson.version, "1.0.0");
   assert.equal(packageJson.engines.vscode, "^1.90.0");

@@ -1,6 +1,6 @@
 {
   "name": "ccmake-language-support",
-  "displayName": "CCMake Language Support",
+  "displayName": "CCMake MC/MK Language Tools",
   "description": "VS Code language support for the CCMake MC configuration and MK build-script languages.",
   "version": "1.0.0",
   "publisher": "CrystalClusters",

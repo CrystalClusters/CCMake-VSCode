@@ -1,4 +1,4 @@
-# CCMake-VSCode
+# CCMake MC/MK Language Tools
 
 > CCMake在VSCode上的语法支持
 
@@ -8,7 +8,7 @@
 
 本项目以 VSCode 插件形式提供该脚本语言在 VSCode 上的语法支持。
 
-CCMake Language Support 为 CCMake 的两种独立语言提供 VS Code 语言注册、词法级 TextMate 高亮、语言配置和代码片段。该扩展不包含 LSP、语义分析、编译器诊断、自动补全或构建执行功能。
+CCMake MC/MK Language Tools 为 CCMake 的两种独立语言提供 VS Code 语言注册、词法级 TextMate 高亮、语言配置和代码片段。该扩展不包含 LSP、语义分析、编译器诊断、自动补全或构建执行功能。
 
 ## 支持的语言
 

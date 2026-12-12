@@ -28,7 +28,7 @@ function writeError(message) {
 
 function printHelp() {
   write(`
-CCMake Language Support 手动测试入口
+CCMake MC/MK Language Tools 手动测试入口
 
 用法:
   npm run manual-test
@@ -108,7 +108,7 @@ function main() {
   const skipInstall = args.includes("--skip-install");
   const noLaunch = args.includes("--no-launch");
 
-  write("CCMake Language Support 手动测试");
+  write("CCMake MC/MK Language Tools 手动测试");
   write(`仓库: ${repositoryRoot}`);
 
   if (!skipInstall) {

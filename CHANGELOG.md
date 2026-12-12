@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to CCMake Language Support are documented in this file.
+All notable changes to CCMake MC/MK Language Tools are documented in this file.
 
 ## [1.0.0] - 2026-12-12
 
