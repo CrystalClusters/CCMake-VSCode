@@ -1,0 +1,139 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "CCMake MC",
+  "scopeName": "source.ccmake.mc",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#include-directive"
+    },
+    {
+      "include": "#builtin-expressions"
+    },
+    {
+      "include": "#keys"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.ccmake.mc",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.ccmake.mc",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "include-directive": {
+      "patterns": [
+        {
+          "match": "(@include)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.import.ccmake.mc"
+            }
+          }
+        }
+      ]
+    },
+    "builtin-expressions": {
+      "patterns": [
+        {
+          "name": "meta.embedded.expression.ccmake.mc",
+          "begin": "\\$\\{",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.begin.ccmake.mc"
+            }
+          },
+          "end": "\\}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.ccmake.mc"
+            }
+          },
+          "patterns": [
+            {
+              "name": "support.function.builtin.ccmake.mc",
+              "match": "\\b(?:ref|find)\\b"
+            },
+            {
+              "name": "keyword.operator.option.ccmake.mc",
+              "match": "-(?:include|exclude)\\b"
+            },
+            {
+              "name": "string.quoted.double.ccmake.mc",
+              "match": "\"[^\"\\r\\n]*\""
+            },
+            {
+              "name": "variable.other.config.ccmake.mc",
+              "match": "[A-Za-z_][A-Za-z0-9_]*(?:(?:\\.[A-Za-z_][A-Za-z0-9_]*)|(?:\\[[0-9]+\\]))*"
+            }
+          ]
+        }
+      ]
+    },
+    "keys": {
+      "patterns": [
+        {
+          "name": "entity.name.tag.key.ccmake.mc",
+          "match": "\"[A-Za-z_][A-Za-z0-9_]*\"(?=\\s*:)"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.ccmake.mc",
+          "match": "\"[^\"\\r\\n]*\""
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.ccmake.mc",
+          "match": "\\b(?:true|false)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.ccmake.mc",
+          "match": "(?<![A-Za-z0-9_])-?[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?(?![A-Za-z0-9_.])"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.ccmake.mc",
+          "match": "[:;,]"
+        },
+        {
+          "name": "punctuation.section.block.ccmake.mc",
+          "match": "[{}\\[\\]]"
+        }
+      ]
+    }
+  }
+}

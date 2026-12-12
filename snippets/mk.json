@@ -1,0 +1,42 @@
+{
+  "MK include config": {
+    "prefix": ["mk-include", "include"],
+    "body": ["@include \"${1:path/to/project.mc}\";", "$0"],
+    "description": "Load an MC configuration file into the MK module."
+  },
+  "MK import function": {
+    "prefix": ["mk-import", "import"],
+    "body": ["@import func ${1:function_name} from \"${2:path/to/module.mk}\";", "$0"],
+    "description": "Import a function from another MK module."
+  },
+  "MK main": {
+    "prefix": ["mk-main", "main"],
+    "body": ["func main() -> void {", "\t$0", "}"],
+    "description": "Declare the fixed MK entry point."
+  },
+  "MK typed variable": {
+    "prefix": ["mk-var", "variable"],
+    "body": ["${1:string} ${2:name} = ${3:\"value\"};", "$0"],
+    "description": "Declare an MK variable."
+  },
+  "MK list variable": {
+    "prefix": ["mk-list", "list"],
+    "body": ["list<${1:string}> ${2:values} = {${3:\"first\"}};", "$0"],
+    "description": "Declare an MK homogeneous list."
+  },
+  "MK if": {
+    "prefix": ["mk-if", "if"],
+    "body": ["if (${1:condition}) {", "\t$0", "}"],
+    "description": "Declare an MK conditional block."
+  },
+  "MK for in": {
+    "prefix": ["mk-for", "for"],
+    "body": ["for (${1:string} ${2:item} in ${3:items}) {", "\t$0", "}"],
+    "description": "Iterate over an MK list."
+  },
+  "MK command action": {
+    "prefix": ["mk-command", "command"],
+    "body": ["command(${1:program}, {${2:\"-arg\"}});", "$0"],
+    "description": "Execute a command without shell parsing."
+  }
+}

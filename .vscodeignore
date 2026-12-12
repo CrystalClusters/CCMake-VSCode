@@ -1,0 +1,16 @@
+.github/**
+.vscode/**
+.gitignore
+docs/**
+scripts/**
+src/**
+test/**
+node_modules/**
+out/**/*.map
+.upstream-ccmake-inspect/**
+.prettierignore
+.prettierrc.json
+eslint.config.cjs
+package-lock.json
+tsconfig.json
+*.vsix

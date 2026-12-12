@@ -1,0 +1,119 @@
+{
+  "name": "ccmake-language-support",
+  "displayName": "CCMake Language Support",
+  "description": "VS Code language support for the CCMake MC configuration and MK build-script languages.",
+  "version": "0.1.0",
+  "publisher": "CrystalClusters",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "ccmake",
+    "crystal-cluster",
+    "language",
+    "syntax-highlighting",
+    "snippets",
+    "build"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CrystalClusters/CCMake-VSCode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CrystalClusters/CCMake-VSCode/issues"
+  },
+  "homepage": "https://github.com/CrystalClusters/CCMake-VSCode#readme",
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:ccmake-mc",
+    "onLanguage:ccmake-mk"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "ccmake-mc",
+        "aliases": [
+          "CCMake MC",
+          "ccmake-mc"
+        ],
+        "extensions": [
+          ".mc"
+        ],
+        "configuration": "./language-configuration/mc-language-configuration.json"
+      },
+      {
+        "id": "ccmake-mk",
+        "aliases": [
+          "CCMake MK",
+          "ccmake-mk"
+        ],
+        "extensions": [
+          ".mk"
+        ],
+        "configuration": "./language-configuration/mk-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ccmake-mc",
+        "scopeName": "source.ccmake.mc",
+        "path": "./syntaxes/mc.tmLanguage.json"
+      },
+      {
+        "language": "ccmake-mk",
+        "scopeName": "source.ccmake.mk",
+        "path": "./syntaxes/mk.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "ccmake-mc",
+        "path": "./snippets/mc.json"
+      },
+      {
+        "language": "ccmake-mk",
+        "path": "./snippets/mk.json"
+      }
+    ]
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true,
+      "description": "The current release only contributes declarative language metadata and snippets."
+    },
+    "virtualWorkspaces": true
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.12"
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p tsconfig.json",
+    "watch": "tsc -w -p tsconfig.json",
+    "check-types": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "manual-test": "node scripts/manual-test.mjs",
+    "pretest": "npm run compile",
+    "test": "node --test test/grammar/*.test.cjs test/integration/*.test.cjs",
+    "package": "npm run compile && vsce package --out ccmake-language-support-0.1.0.vsix"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "eslint": "^10.17.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.0.0"
+  }
+}

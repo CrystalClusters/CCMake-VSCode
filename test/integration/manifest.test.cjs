@@ -1,0 +1,103 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+
+const repositoryRoot = path.resolve(__dirname, "../..");
+const packageJson = JSON.parse(fs.readFileSync(path.join(repositoryRoot, "package.json"), "utf8"));
+
+function assertRepositoryFile(relativePath) {
+  const absolutePath = path.join(repositoryRoot, relativePath);
+  assert.ok(fs.existsSync(absolutePath), `missing manifestation resource: ${relativePath}`);
+  assert.ok(fs.statSync(absolutePath).size > 0, `empty manifestation resource: ${relativePath}`);
+  return absolutePath;
+}
+
+test("manifest exposes the expected identity and supported VS Code range", () => {
+  assert.equal(packageJson.name, "ccmake-language-support");
+  assert.equal(packageJson.displayName, "CCMake Language Support");
+  assert.equal(packageJson.publisher, "CrystalClusters");
+  assert.equal(packageJson.version, "0.1.0");
+  assert.equal(packageJson.engines.vscode, "^1.90.0");
+  assert.equal(packageJson.license, "GPL-3.0-only");
+});
+
+test("MC and MK have independent language, grammar, configuration, and snippet entries", () => {
+  const expected = [
+    {
+      id: "ccmake-mc",
+      extension: ".mc",
+      scopeName: "source.ccmake.mc",
+      configuration: "./language-configuration/mc-language-configuration.json",
+      grammar: "./syntaxes/mc.tmLanguage.json",
+      snippets: "./snippets/mc.json",
+    },
+    {
+      id: "ccmake-mk",
+      extension: ".mk",
+      scopeName: "source.ccmake.mk",
+      configuration: "./language-configuration/mk-language-configuration.json",
+      grammar: "./syntaxes/mk.tmLanguage.json",
+      snippets: "./snippets/mk.json",
+    },
+  ];
+
+  for (const language of expected) {
+    const languageContribution = packageJson.contributes.languages.find(
+      (entry) => entry.id === language.id,
+    );
+    const grammarContribution = packageJson.contributes.grammars.find(
+      (entry) => entry.language === language.id,
+    );
+    const snippetContribution = packageJson.contributes.snippets.find(
+      (entry) => entry.language === language.id,
+    );
+
+    assert.ok(languageContribution, `missing language ${language.id}`);
+    assert.deepEqual(languageContribution.extensions, [language.extension]);
+    assert.equal(languageContribution.configuration, language.configuration);
+    assert.equal(grammarContribution.scopeName, language.scopeName);
+    assert.equal(grammarContribution.path, language.grammar);
+    assert.equal(snippetContribution.path, language.snippets);
+
+    for (const relativePath of [language.configuration, language.grammar, language.snippets]) {
+      JSON.parse(fs.readFileSync(assertRepositoryFile(relativePath), "utf8"));
+    }
+  }
+
+  const languageIds = packageJson.contributes.languages.map((entry) => entry.id);
+  const scopeNames = packageJson.contributes.grammars.map((entry) => entry.scopeName);
+  assert.deepEqual(languageIds, ["ccmake-mc", "ccmake-mk"]);
+  assert.equal(new Set(scopeNames).size, 2);
+});
+
+test("manifest does not impose a global .mk association or add a runtime server", () => {
+  assert.deepEqual(packageJson.activationEvents, ["onLanguage:ccmake-mc", "onLanguage:ccmake-mk"]);
+  assert.equal(packageJson.contributes.configuration, undefined);
+  assert.equal(packageJson.contributes.commands, undefined);
+  assert.equal(fs.existsSync(path.join(repositoryRoot, "src", "lsp")), false);
+});
+
+test("compiled extension entry point exists after the pretest compile", () => {
+  const mainFile = assertRepositoryFile(packageJson.main.replace(/^\.\//, ""));
+  assert.match(path.basename(mainFile), /^extension\.js$/);
+});
+
+test("CI runs type checks, linting, tests, and VSIX packaging", () => {
+  const workflow = fs.readFileSync(assertRepositoryFile(".github/workflows/ci.yml"), "utf8");
+
+  assert.match(workflow, /npm ci/);
+  assert.match(workflow, /npm run check-types/);
+  assert.match(workflow, /npm run lint/);
+  assert.match(workflow, /npm test/);
+  assert.match(workflow, /npm run package/);
+  assert.doesNotMatch(workflow, /vsce publish/);
+});
+
+test("manual test entry runs the pre-push script without being packaged", () => {
+  assert.equal(packageJson.scripts["manual-test"], "node scripts/manual-test.mjs");
+  assertRepositoryFile("scripts/manual-test.mjs");
+
+  const ignoreFile = fs.readFileSync(assertRepositoryFile(".vscodeignore"), "utf8");
+  assert.match(ignoreFile, /^scripts\/\*\*$/m);
+});

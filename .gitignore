@@ -1,0 +1,11 @@
+node_modules/
+out/
+coverage/
+.vscode-test/
+*.vsix
+*.log
+.DS_Store
+Thumbs.db
+
+# Temporary read-only upstream inspection checkout.
+.upstream-ccmake-inspect/

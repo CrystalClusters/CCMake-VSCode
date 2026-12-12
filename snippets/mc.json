@@ -1,0 +1,27 @@
+{
+  "MC include": {
+    "prefix": ["mc-include", "include"],
+    "body": ["@include \"${1:path/to/config.mc}\";", "$0"],
+    "description": "Include another MC configuration file."
+  },
+  "MC object field": {
+    "prefix": ["mc-object", "object"],
+    "body": ["\"${1:section}\": {", "\t\"${2:key}\": ${3:\"value\"};", "};", "$0"],
+    "description": "Declare an MC object field."
+  },
+  "MC array field": {
+    "prefix": ["mc-array", "array"],
+    "body": ["\"${1:values}\": [${2:\"first\"}];", "$0"],
+    "description": "Declare an MC array field."
+  },
+  "MC reference": {
+    "prefix": ["mc-ref", "ref"],
+    "body": ["${ref ${1:path.to.value}}"],
+    "description": "Reference an already parsed MC value."
+  },
+  "MC find": {
+    "prefix": ["mc-find", "find"],
+    "body": ["${find ${1:./src} -include \"${2:*.c}\" -exclude \"${3:*_test.c}\"}"],
+    "description": "Discover files with the MC find builtin."
+  }
+}
