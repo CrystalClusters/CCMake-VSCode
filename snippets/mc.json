@@ -16,12 +16,12 @@
   },
   "MC reference": {
     "prefix": ["mc-ref", "ref"],
-    "body": ["${ref ${1:path.to.value}}"],
+    "body": ["\\${ref ${1:path.to.value}\\}"],
     "description": "Reference an already parsed MC value."
   },
   "MC find": {
     "prefix": ["mc-find", "find"],
-    "body": ["${find ${1:./src} -include \"${2:*.c}\" -exclude \"${3:*_test.c}\"}"],
+    "body": ["\\${find ${1:./src} -include \"${2:*.c}\" -exclude \"${3:*_test.c}\"\\}"],
     "description": "Discover files with the MC find builtin."
   }
 }

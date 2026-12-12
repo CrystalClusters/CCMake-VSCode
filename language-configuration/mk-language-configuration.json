@@ -45,5 +45,9 @@
       "close": "\""
     }
   ],
-  "wordPattern": "[A-Za-z_][A-Za-z0-9_]*"
+  "wordPattern": "[A-Za-z_][A-Za-z0-9_]*",
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*.*[\\{\\(\\[]\\s*(?://.*)?$",
+    "decreaseIndentPattern": "^\\s*[\\}\\)\\]]"
+  }
 }

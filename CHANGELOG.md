@@ -8,6 +8,17 @@ All notable changes to CCMake Language Support are documented in this file.
 
 - One-command `npm run manual-test` preflight that verifies the project, builds a VSIX, and launches the Extension Development Host.
 - Dedicated manual testing guide for language mode, syntax highlighting, snippets, and editor behavior checks.
+- Real `vscode-textmate` and `vscode-oniguruma` tokenization tests with explicit MC/MK scope assertions.
+- Expanded MC/MK grammar, edge-case, editor-configuration, and snippet-materialization fixtures.
+- VSIX archive verification for required runtime resources and excluded development files.
+- `workflow_dispatch` CI trigger and version-derived VSIX filenames.
+
+### Changed
+
+- MK function declarations now distinguish the `func` keyword from the function name.
+- MC builtin expressions support recursive nested expression scopes.
+- MC `ref`/`find` snippets now preserve literal `${...}` text correctly.
+- Both languages now define bracket-aware indentation rules.
 
 ## [0.1.0] - 2026-12-12
 

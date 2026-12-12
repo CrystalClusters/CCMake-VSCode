@@ -104,7 +104,7 @@
     "manual-test": "node scripts/manual-test.mjs",
     "pretest": "npm run compile",
     "test": "node --test test/grammar/*.test.cjs test/integration/*.test.cjs",
-    "package": "npm run compile && vsce package --out ccmake-language-support-0.1.0.vsix"
+    "package": "npm run compile && node scripts/package-extension.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -114,6 +114,9 @@
     "eslint": "^10.17.0",
     "prettier": "^3.0.0",
     "typescript": "^5.9.0",
-    "typescript-eslint": "^8.0.0"
+    "typescript-eslint": "^8.0.0",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1",
+    "yauzl": "^3.4.0"
   }
 }

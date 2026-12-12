@@ -23,7 +23,7 @@ npm install
 npm ci
 ```
 
-开发依赖包括 TypeScript、ESLint、Prettier、VS Code 类型声明和 `@vscode/vsce`。项目没有运行时 npm 依赖。
+开发依赖包括 TypeScript、ESLint、Prettier、VS Code 类型声明、`@vscode/vsce`、`vscode-textmate`、`vscode-oniguruma` 和 `yauzl`。项目没有运行时 npm 依赖。
 
 ## 日常开发
 
@@ -31,7 +31,7 @@ npm ci
 2. 如果修改 TypeScript 入口，运行 `npm run watch`。
 3. 运行 `npm run check-types`。
 4. 运行 `npm run lint`。
-5. 运行 `npm test`。
+5. 运行 `npm test`，确认真实 token scope 没有回归。
 
 常用命令：
 
@@ -53,8 +53,8 @@ npm run package
 1. 使用 VS Code 打开仓库根目录。
 2. 按 `F5`，选择 `Run CCMake Extension`。
 3. 新的 Extension Development Host 启动后，打开：
-   - `test/fixtures/mc/basic.mc`
-   - `test/fixtures/mk/basic.mk`
+   - `test/fixtures/mc/grammar.mc`
+   - `test/fixtures/mk/grammar.mk`
 4. 从命令面板运行 `Developer: Inspect Editor Tokens and Scopes`，核对语言 ID 和 TextMate 作用域。
 5. 修改 TypeScript 后可停止调试并重新按 `F5`；语法和片段资源通常需要重新加载扩展开发宿主才能看到变化。
 
@@ -91,16 +91,21 @@ npm test
 `pretest` 会先编译 TypeScript，然后使用 Node.js 内置测试运行器检查：
 
 - MC/MK grammar 是否存在且使用独立作用域；
-- 基础注释、字符串和数字规则是否存在；
-- 片段文件是否非空且结构有效；
+- `vscode-textmate` 是否能加载清单实际注册的 grammar；
+- fixture 中关键字、字符串、数字、注释、directive、配置引用、内建函数、动作、运算符和标点产生的具体 scope；
+- 注释和字符串不会错误暴露普通关键字或配置引用；
+- MC 嵌套 builtin、MK 转义字符串和跨行块注释状态；
+- 语言配置、缩进规则和重要片段的展开内容；
 - VS Code 清单中的语言、grammar、配置和片段是否一一对应；
 - 编译后的扩展入口是否存在；
-- CI 是否包含类型检查、lint、测试和 VSIX 构建。
+- CI 是否包含手动触发、动态 VSIX 路径、类型检查、lint、测试和打包。
 
 命令行单独运行某个测试文件：
 
 ```bash
 node --test test/grammar/resources.test.cjs
+node --test test/grammar/textmate-mc.test.cjs test/grammar/textmate-mk.test.cjs
+node --test test/integration/editor-resources.test.cjs
 node --test test/integration/manifest.test.cjs
 ```
 
@@ -110,13 +115,13 @@ node --test test/integration/manifest.test.cjs
 npm run package
 ```
 
-输出文件：
+输出文件名由 `package.json` 版本决定：
 
 ```text
-ccmake-language-support-0.1.0.vsix
+ccmake-language-support-<version>.vsix
 ```
 
-如果只想检查打包内容：
+打包脚本会自动读取生成后的 VSIX，验证清单声明的入口、grammar、语言配置、片段和许可证存在，并检查源码、测试、开发脚本、文档和 source map 没有进入归档。也可以额外使用：
 
 ```bash
 npx vsce ls
@@ -146,7 +151,7 @@ VSIX 发布、Marketplace 凭据和 GitHub Release 不在当前开发流程内�
 
 ## CI
 
-`.github/workflows/ci.yml` 在 push 到 `main` 和 pull request 时运行：
+`.github/workflows/ci.yml` 在 push 到 `main`、pull request 以及 GitHub Actions 页面的 `Run workflow` 手动触发时运行：
 
 ```text
 npm ci

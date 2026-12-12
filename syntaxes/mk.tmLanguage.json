@@ -74,12 +74,12 @@
     "function-declarations": {
       "patterns": [
         {
-          "match": "\\bfunc\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "match": "\\b(func)\\s+([A-Za-z_][A-Za-z0-9_]*)",
           "captures": {
-            "0": {
-              "name": "meta.function.declaration.ccmake.mk"
-            },
             "1": {
+              "name": "keyword.control.ccmake.mk"
+            },
+            "2": {
               "name": "entity.name.function.ccmake.mk"
             }
           }

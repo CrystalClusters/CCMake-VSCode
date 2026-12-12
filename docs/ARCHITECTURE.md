@@ -2,7 +2,7 @@
 
 ## 目标
 
-本扩展是 CCMake 两种语言的官方 VS Code 语言支持入口。当前阶段以声明式 VS Code Contribution 为主，优先建立可维护边界，为后续完整 TextMate 语法和可选 LSP 保留扩展点。
+本扩展是 CCMake 两种语言的官方 VS Code 语言支持入口。当前阶段以声明式 VS Code Contribution 为主，已经建立真实 TextMate tokenization 回归测试，并为后续语法扩展和可选 LSP 保留边界。
 
 ## 运行时与入口
 
@@ -33,7 +33,7 @@ syntaxes/
 
 - 每个语法拥有独立根作用域和独立命名空间。
 - 当前只提供基础词法规则，不是完整语言语法。
-- MC 规则侧重配置键、字符串、数字、`@include` 和 `${...}`。
+- MC 规则侧重配置键、字符串、数字、`@include` 和可嵌套的 `${...}`。
 - MK 规则侧重关键字、函数声明、`@{...}`、运算符、动作和内建调用。
 - 两个文件不通过 `include` 共享 repository，避免语法规则意外混合。
 
@@ -64,13 +64,28 @@ snippets/
 ```text
 test/
 ├── fixtures/
-│   ├── mc/basic.mc
-│   └── mk/basic.mk
-├── grammar/resources.test.cjs
-└── integration/manifest.test.cjs
+│   ├── mc/
+│   │   ├── basic.mc
+│   │   ├── edge.mc
+│   │   └── grammar.mc
+│   └── mk/
+│       ├── basic.mk
+│       ├── edge.mk
+│       └── grammar.mk
+├── grammar/
+│   ├── resources.test.cjs
+│   ├── textmate-test-utils.cjs
+│   ├── textmate-mc.test.cjs
+│   └── textmate-mk.test.cjs
+└── integration/
+    ├── editor-resources.test.cjs
+    └── manifest.test.cjs
 ```
 
-- Grammar 测试读取两个 TextMate JSON，检查独立根作用域、命名空间和基础规则。
+- Grammar 资源测试检查独立根作用域、命名空间、正则可编译性和必需规则。
+- TextMate 测试从扩展清单解析 grammar 路径，使用 `vscode-textmate` 和 `vscode-oniguruma` 对真实 fixture 逐行 tokenize，并保留跨行规则状态。
+- Token 测试断言具体 token 的根作用域、最深 scope、注释优先级、字符串转义、directive、配置引用、内建函数、动作、运算符和标点。
+- Editor resource 测试验证语言配置、缩进规则以及 MC/MK 重要片段的展开结果。
 - Manifest 集成测试验证清单中的语言 ID、扩展名、语法、配置、片段路径和激活事件是否一致。
 - `pretest` 先运行 TypeScript 编译，测试会确认清单指向的入口文件确实存在。
 - CI 再单独执行严格类型检查、ESLint、Prettier 检查和 VSIX 构建。
@@ -83,7 +98,8 @@ test/
 - TypeScript 编译：`tsc -p tsconfig.json`，输出到 `out/`。
 - 开发调试：`.vscode/launch.json` 启动 Extension Development Host。
 - 扩展打包：`@vscode/vsce` 依据 `.vscodeignore` 生成 VSIX。
-- CI：Node.js 22 上执行类型检查、lint、测试和打包，只上传构建产物，不发布。
+- `scripts/package-extension.mjs` 从 `package.json.version` 生成文件名，并使用 `yauzl` 直接读取 VSIX，验证运行资源和排除项。
+- CI：Node.js 22 上执行类型检查、lint、真实 token 测试和打包，支持 push、PR 与 `workflow_dispatch` 手动触发；只上传构建产物，不发布。
 
 ## 未来 LSP 集成策略
 

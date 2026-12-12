@@ -6,7 +6,7 @@
 - TextMate 语法产生的颜色是否符合预期；
 - 代码片段、自动闭合和注释切换是否正常。
 
-人工测试依赖两件事：运行一键测试脚本，以及在 VS Code Extension Development Host 中检查两个示例文件。
+人工测试依赖两件事：运行一键测试脚本，以及在 VS Code Extension Development Host 中检查两个综合示例文件。真实 TextMate token 测试、资源测试、打包内容和 CI 检查均由自动化负责。
 
 ## 一键测试
 
@@ -25,7 +25,7 @@ npm run manual-test
 5. `npm run package`；
 6. 确认 VSIX 已生成；
 7. 启动 VS Code Extension Development Host；
-8. 自动打开 `test/fixtures/mc/basic.mc` 和 `test/fixtures/mk/basic.mk`。
+8. 自动打开 `test/fixtures/mc/grammar.mc` 和 `test/fixtures/mk/grammar.mk`。
 
 如果依赖已经安装、只想快速重复视觉检查：
 
@@ -49,8 +49,8 @@ npm run manual-test -- --no-launch
 4. 在调试配置列表中选择 `Run CCMake Extension`。
 5. 等待新的 Extension Development Host 窗口打开。
 6. 在新窗口打开两个 fixture：
-   - `test/fixtures/mc/basic.mc`
-   - `test/fixtures/mk/basic.mk`
+   - `test/fixtures/mc/grammar.mc`
+   - `test/fixtures/mk/grammar.mk`
 
 调试配置会执行 `npm: compile`，加载当前源码，并用 `--disable-extensions` 排除其他已安装扩展的干扰。
 
@@ -58,7 +58,7 @@ npm run manual-test -- --no-launch
 
 ## MC 人工检查
 
-打开 `test/fixtures/mc/basic.mc` 后检查：
+打开 `test/fixtures/mc/grammar.mc` 后检查：
 
 1. 右下角语言模式显示 `CCMake MC`。
 2. `//` 注释具有注释颜色。
@@ -79,7 +79,7 @@ MC 当前只提供基础词法高亮，不应期待语义诊断、字段补全�
 
 ## MK 人工检查
 
-打开 `test/fixtures/mk/basic.mk` 后检查：
+打开 `test/fixtures/mk/grammar.mk` 后检查：
 
 1. 右下角语言模式显示 `CCMake MK`。
 2. 注释、`func`、`void`、`list`、`string`、`if`、`return` 等关键字有区分。

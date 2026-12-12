@@ -91,6 +91,8 @@ test("CI runs type checks, linting, tests, and VSIX packaging", () => {
   assert.match(workflow, /npm run lint/);
   assert.match(workflow, /npm test/);
   assert.match(workflow, /npm run package/);
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.match(workflow, /path: ccmake-language-support-\*\.vsix/);
   assert.doesNotMatch(workflow, /vsce publish/);
 });
 
@@ -100,4 +102,25 @@ test("manual test entry runs the pre-push script without being packaged", () => 
 
   const ignoreFile = fs.readFileSync(assertRepositoryFile(".vscodeignore"), "utf8");
   assert.match(ignoreFile, /^scripts\/\*\*$/m);
+});
+
+test("VSIX filename is derived from package version in one place", () => {
+  assert.equal(
+    packageJson.scripts.package,
+    "npm run compile && node scripts/package-extension.mjs",
+  );
+
+  const packageScript = fs.readFileSync(
+    assertRepositoryFile("scripts/package-extension.mjs"),
+    "utf8",
+  );
+  const manualScript = fs.readFileSync(assertRepositoryFile("scripts/manual-test.mjs"), "utf8");
+  const workflow = fs.readFileSync(assertRepositoryFile(".github/workflows/ci.yml"), "utf8");
+
+  for (const source of [packageScript, manualScript, workflow]) {
+    assert.doesNotMatch(source, /ccmake-language-support-\d+\.\d+\.\d+\.vsix/);
+  }
+  assert.match(packageScript, /ccmake-language-support-\$\{packageJson\.version\}\.vsix/);
+  assert.match(manualScript, /ccmake-language-support-\$\{packageJson\.version\}\.vsix/);
+  assertRepositoryFile("scripts/package-extension.mjs");
 });
