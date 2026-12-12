@@ -7,6 +7,7 @@
 - `package.json` 使用 publisher `CrystalClusters`、版本 `0.1.0`、GPL-3.0-only 许可证和仓库元数据。
 - Marketplace 使用 `assets/icon.png`，尺寸为 128×128。
 - 图标源文件 `assets/icon.svg` 使用 CrystalClusters 官方 `logo.svg` 的标志几何；品牌来源和许可记录在 `assets/BRAND_LICENSE.txt`。
+- 修改 `assets/icon.svg` 后运行 `scripts/generate-icon.ps1`，由本机 Chrome 或 Edge 无头模式重新生成 128×128 `assets/icon.png`。
 - `README.md` 说明支持语言、当前能力、安装、`.mk` 冲突和限制。
 - `CHANGELOG.md` 包含 `0.1.0` 发布说明。
 - `.vscodeignore` 排除源码、测试、开发脚本、文档和 source map。

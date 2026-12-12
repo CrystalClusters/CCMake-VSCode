@@ -1,141 +1,83 @@
 param(
-    [string]$OutputPath
+    [string]$OutputPath,
+    [string]$RendererPath
 )
 
 $ErrorActionPreference = "Stop"
-Add-Type -AssemblyName System.Drawing
 
+$sourcePath = Join-Path $PSScriptRoot "..\assets\icon.svg"
 if ([string]::IsNullOrWhiteSpace($OutputPath)) {
     $OutputPath = Join-Path $PSScriptRoot "..\assets\icon.png"
+}
+
+if (-not (Test-Path -LiteralPath $sourcePath)) {
+    throw "Icon SVG not found: $sourcePath"
+}
+
+if ([string]::IsNullOrWhiteSpace($RendererPath)) {
+    $rendererCandidates = @(
+        "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
+        "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
+        "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe",
+        "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
+    )
+    $RendererPath = $rendererCandidates |
+        Where-Object { Test-Path -LiteralPath $_ } |
+        Select-Object -First 1
+}
+
+if ([string]::IsNullOrWhiteSpace($RendererPath) -or -not (Test-Path -LiteralPath $RendererPath)) {
+    throw "Chrome or Edge is required to render assets/icon.svg to PNG."
 }
 
 $outputDirectory = Split-Path -Parent $OutputPath
 New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
 
-$bitmap = [System.Drawing.Bitmap]::new(128, 128)
-$graphics = [System.Drawing.Graphics]::FromImage($bitmap)
-$graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
-$graphics.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+$temporaryProfile = Join-Path ([System.IO.Path]::GetTempPath()) "ccmake-icon-$PID"
+New-Item -ItemType Directory -Path $temporaryProfile -Force | Out-Null
 
 try {
-    $backgroundRect = [System.Drawing.Rectangle]::new(4, 4, 120, 120)
-    $roundedPath = [System.Drawing.Drawing2D.GraphicsPath]::new()
-    $radius = 24
-    $diameter = $radius * 2
-    $roundedPath.AddArc(4, 4, $diameter, $diameter, 180, 90)
-    $roundedPath.AddArc(128 - 4 - $diameter, 4, $diameter, $diameter, 270, 90)
-    $roundedPath.AddArc(
-        128 - 4 - $diameter,
-        128 - 4 - $diameter,
-        $diameter,
-        $diameter,
-        0,
-        90
-    )
-    $roundedPath.AddArc(4, 128 - 4 - $diameter, $diameter, $diameter, 90, 90)
-    $roundedPath.CloseFigure()
+    $sourceUri = ([System.Uri]$sourcePath).AbsoluteUri
+    & $RendererPath `
+        --headless=new `
+        --disable-gpu `
+        --disable-breakpad `
+        --disable-crash-reporter `
+        --no-first-run `
+        --no-default-browser-check `
+        --hide-scrollbars `
+        --window-size=128,128 `
+        --force-device-scale-factor=1 `
+        --default-background-color=00000000 `
+        --user-data-dir=$temporaryProfile `
+        --screenshot=$OutputPath `
+        $sourceUri
 
-    $backgroundBrush = [System.Drawing.Drawing2D.LinearGradientBrush]::new(
-        $backgroundRect,
-        [System.Drawing.Color]::FromArgb(255, 10, 34, 51),
-        [System.Drawing.Color]::FromArgb(255, 20, 88, 104),
-        45
-    )
-    $graphics.FillPath($backgroundBrush, $roundedPath)
+    if (-not (Test-Path -LiteralPath $OutputPath)) {
+        throw "Icon renderer did not create: $OutputPath"
+    }
 
-    $borderPen = [System.Drawing.Pen]::new(
-        [System.Drawing.Color]::FromArgb(170, 75, 226, 205),
-        2
-    )
-    $graphics.DrawPath($borderPen, $roundedPath)
+    $bytes = [System.IO.File]::ReadAllBytes($OutputPath)
+    if ($bytes.Length -lt 24 -or
+        $bytes[0] -ne 0x89 -or $bytes[1] -ne 0x50 -or
+        $bytes[2] -ne 0x4e -or $bytes[3] -ne 0x47) {
+        throw "Icon renderer did not create a valid PNG."
+    }
 
-    $crystalColor = [System.Drawing.Color]::FromArgb(115, 81, 235, 214)
-    $crystalBrush = [System.Drawing.SolidBrush]::new($crystalColor)
-    $crystalPoints = [System.Drawing.PointF[]]@(
-        [System.Drawing.PointF]::new(82, 14),
-        [System.Drawing.PointF]::new(116, 36),
-        [System.Drawing.PointF]::new(91, 61),
-        [System.Drawing.PointF]::new(58, 38)
+    $width = [System.Net.IPAddress]::NetworkToHostOrder(
+        [System.BitConverter]::ToInt32($bytes, 16)
     )
-    $graphics.FillPolygon($crystalBrush, $crystalPoints)
-
-    $shardColor = [System.Drawing.Color]::FromArgb(90, 132, 244, 228)
-    $shardBrush = [System.Drawing.SolidBrush]::new($shardColor)
-    $shardPoints = [System.Drawing.PointF[]]@(
-        [System.Drawing.PointF]::new(92, 50),
-        [System.Drawing.PointF]::new(119, 66),
-        [System.Drawing.PointF]::new(99, 91),
-        [System.Drawing.PointF]::new(74, 70)
+    $height = [System.Net.IPAddress]::NetworkToHostOrder(
+        [System.BitConverter]::ToInt32($bytes, 20)
     )
-    $graphics.FillPolygon($shardBrush, $shardPoints)
-
-    # Official CrystalClusters mark, scaled from the Brand repository SVG.
-    $brandScale = 0.64
-    $brandOffsetX = 42
-    $brandOffsetY = 22
-    $shadowBrush = [System.Drawing.SolidBrush]::new(
-        [System.Drawing.Color]::FromArgb(48, 255, 255, 255)
-    )
-    $whiteBrush = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::White)
-    $brandStem = [System.Drawing.PointF[]]@(
-        [System.Drawing.PointF]::new($brandOffsetX + (152 - 116) * $brandScale, $brandOffsetY),
-        [System.Drawing.PointF]::new(
-            $brandOffsetX + (152 - 116) * $brandScale,
-            $brandOffsetY + (134 - 32) * $brandScale
-        ),
-        [System.Drawing.PointF]::new(
-            $brandOffsetX + (137 - 116) * $brandScale,
-            $brandOffsetY + (160 - 32) * $brandScale
-        ),
-        [System.Drawing.PointF]::new(
-            $brandOffsetX + (137 - 116) * $brandScale,
-            $brandOffsetY
-        )
-    )
-    $brandBar = [System.Drawing.PointF[]]@(
-        [System.Drawing.PointF]::new(
-            $brandOffsetX + (165 - 116) * $brandScale,
-            $brandOffsetY + (66 - 32) * $brandScale
-        ),
-        [System.Drawing.PointF]::new(
-            $brandOffsetX + (180 - 116) * $brandScale,
-            $brandOffsetY + (81 - 32) * $brandScale
-        ),
-        [System.Drawing.PointF]::new(
-            $brandOffsetX,
-            $brandOffsetY + (81 - 32) * $brandScale
-        ),
-        [System.Drawing.PointF]::new(
-            $brandOffsetX,
-            $brandOffsetY + (66 - 32) * $brandScale
-        )
-    )
-    $graphics.FillPolygon($shadowBrush, $brandStem)
-    $graphics.FillPolygon($shadowBrush, $brandBar)
-    $graphics.FillPolygon($whiteBrush, $brandStem)
-    $graphics.FillPolygon($whiteBrush, $brandBar)
-
-    $accentPen = [System.Drawing.Pen]::new(
-        [System.Drawing.Color]::FromArgb(255, 81, 235, 214),
-        5
-    )
-    $accentPen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
-    $accentPen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
-    $graphics.DrawLine($accentPen, 42, 113, 80, 113)
-
-    $bitmap.Save($OutputPath, [System.Drawing.Imaging.ImageFormat]::Png)
+    if ($width -ne 128 -or $height -ne 128) {
+        throw "Icon must be 128x128, but renderer produced ${width}x${height}."
+    }
 }
 finally {
-    if ($accentPen) { $accentPen.Dispose() }
-    if ($whiteBrush) { $whiteBrush.Dispose() }
-    if ($shadowBrush) { $shadowBrush.Dispose() }
-    if ($shardBrush) { $shardBrush.Dispose() }
-    if ($crystalBrush) { $crystalBrush.Dispose() }
-    if ($borderPen) { $borderPen.Dispose() }
-    if ($backgroundBrush) { $backgroundBrush.Dispose() }
-    if ($roundedPath) { $roundedPath.Dispose() }
-    $graphics.Dispose()
-    $bitmap.Dispose()
+    if (Test-Path -LiteralPath $temporaryProfile) {
+        Remove-Item -LiteralPath $temporaryProfile -Recurse -Force
+    }
 }
 
 Write-Output $OutputPath
