@@ -20,6 +20,16 @@ test("manifest exposes the expected identity and supported VS Code range", () =>
   assert.equal(packageJson.version, "0.1.0");
   assert.equal(packageJson.engines.vscode, "^1.90.0");
   assert.equal(packageJson.license, "GPL-3.0-only");
+  assert.equal(packageJson.icon, "./assets/icon.png");
+  assert.deepEqual(packageJson.galleryBanner, {
+    color: "#0A2233",
+    theme: "dark",
+  });
+
+  const icon = fs.readFileSync(assertRepositoryFile("assets/icon.png"));
+  assert.deepEqual([...icon.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  assert.equal(icon.readUInt32BE(16), 128);
+  assert.equal(icon.readUInt32BE(20), 128);
 });
 
 test("MC and MK have independent language, grammar, configuration, and snippet entries", () => {

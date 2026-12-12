@@ -110,6 +110,9 @@ export async function verifyArchive(archivePath = vsixPath) {
   const packagedManifest = JSON.parse(
     (await readArchiveEntry("extension/package.json", archivePath)).toString("utf8"),
   );
+  if (!packagedManifest.icon) {
+    throw new Error("VSIX 清单缺少 Marketplace icon");
+  }
 
   const requiredEntries = new Set([
     "[Content_Types].xml",
@@ -130,6 +133,8 @@ export async function verifyArchive(archivePath = vsixPath) {
   for (const snippet of packagedManifest.contributes.snippets) {
     requiredEntries.add(normalizeExtensionPath(snippet.path));
   }
+  const iconEntry = normalizeExtensionPath(packagedManifest.icon);
+  requiredEntries.add(iconEntry);
 
   for (const requiredEntry of requiredEntries) {
     if (!entries.has(requiredEntry)) {
@@ -156,6 +161,17 @@ export async function verifyArchive(archivePath = vsixPath) {
 
   if (forbiddenEntries.length > 0) {
     throw new Error(`VSIX 包含开发文件: ${forbiddenEntries.join(", ")}`);
+  }
+
+  const icon = await readArchiveEntry(iconEntry, archivePath);
+  const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  if (icon.length < 24 || !icon.subarray(0, 8).equals(pngSignature)) {
+    throw new Error("VSIX Marketplace icon 不是有效 PNG");
+  }
+  const iconWidth = icon.readUInt32BE(16);
+  const iconHeight = icon.readUInt32BE(20);
+  if (iconWidth !== 128 || iconHeight !== 128) {
+    throw new Error(`VSIX Marketplace icon 必须为 128x128，实际为 ${iconWidth}x${iconHeight}`);
   }
 
   write(`VSIX 内容验证通过: ${entries.size} 个归档条目`);

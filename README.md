@@ -19,6 +19,17 @@ CCMake Language Support 为 CCMake 的两种独立语言提供 VS Code 语言注
 
 MC 和 MK 的语言配置、语法和行为彼此独立。MC 是声明式配置格式；MK 是带固定 `main` 入口、按源码顺序执行动作的脚本语言。
 
+## 安装
+
+当前 `0.1.0` 尚未发布到 Visual Studio Marketplace。可先通过生成的 VSIX 安装：
+
+```bash
+npm run package
+code --install-extension ccmake-language-support-0.1.0.vsix
+```
+
+安装后不需要 Extension Development Host，普通 VS Code 窗口即可加载 MC/MK grammar、语言配置和 snippets。要求 VS Code `>=1.90.0`。
+
 ## 当前功能状态
 
 | 功能                            | 状态                     |
@@ -145,6 +156,7 @@ Makefile 相关扩展通常也声明 `.mk`。VS Code 最终选择哪个语言取
 - [项目架构](docs/ARCHITECTURE.md)
 - [开发指南](docs/DEVELOPMENT.md)
 - [手动测试指导](docs/MANUAL_TESTING.md)
+- [发布检查清单](docs/RELEASE.md)
 - [更新记录](CHANGELOG.md)
 
 ## 许可证

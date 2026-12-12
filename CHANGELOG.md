@@ -2,7 +2,7 @@
 
 All notable changes to CCMake Language Support are documented in this file.
 
-## [Unreleased]
+## [0.1.0] - 2026-12-12
 
 ### Added
 
@@ -12,6 +12,11 @@ All notable changes to CCMake Language Support are documented in this file.
 - Expanded MC/MK grammar, edge-case, editor-configuration, and snippet-materialization fixtures.
 - VSIX archive verification for required runtime resources and excluded development files.
 - `workflow_dispatch` CI trigger and version-derived VSIX filenames.
+- Independent `ccmake-mc` and `ccmake-mk` language registrations.
+- Language configuration files and snippets for both languages.
+- TypeScript extension entry point, npm scripts, and VS Code debug tasks.
+- Architecture, development, manual-testing, release, and authoritative language-specification notes.
+- Marketplace icon, gallery theme, and final VSIX installation checks.
 
 ### Changed
 
@@ -24,14 +29,3 @@ All notable changes to CCMake Language Support are documented in this file.
 
 - VSIX entry lookup now rejects explicitly when an archive entry is missing instead of waiting indefinitely.
 - ZIP metadata and entry streams are closed safely on both success and failure paths.
-
-## [0.1.0] - 2026-12-12
-
-### Added
-
-- Independent `ccmake-mc` and `ccmake-mk` language registrations.
-- Initial lexical-level TextMate highlighting for MC and MK.
-- Language configuration files and snippets for both languages.
-- TypeScript extension entry point, npm scripts, and VS Code debug tasks.
-- Grammar/resource tests, manifest integration tests, and GitHub Actions CI.
-- Architecture, development, and authoritative language-specification notes.

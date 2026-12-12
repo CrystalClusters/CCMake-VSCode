@@ -29,7 +29,12 @@
     "url": "https://github.com/CrystalClusters/CCMake-VSCode/issues"
   },
   "homepage": "https://github.com/CrystalClusters/CCMake-VSCode#readme",
+  "icon": "./assets/icon.png",
   "main": "./out/extension.js",
+  "galleryBanner": {
+    "color": "#0A2233",
+    "theme": "dark"
+  },
   "activationEvents": [
     "onLanguage:ccmake-mc",
     "onLanguage:ccmake-mk"
@@ -99,8 +104,8 @@
     "compile": "tsc -p tsconfig.json",
     "watch": "tsc -w -p tsconfig.json",
     "check-types": "tsc --noEmit -p tsconfig.json",
-    "lint": "eslint . && prettier --check .",
-    "format": "prettier --write .",
+    "lint": "eslint . && prettier --check \"**/*.{cjs,js,mjs,ts,json,md,yml,yaml}\" \"!**/.vscode-test/**\" --ignore-path .prettierignore",
+    "format": "prettier --write \"**/*.{cjs,js,mjs,ts,json,md,yml,yaml}\" \"!**/.vscode-test/**\" --ignore-path .prettierignore",
     "manual-test": "node scripts/manual-test.mjs",
     "pretest": "npm run compile",
     "test": "node --test test/grammar/*.test.cjs test/integration/*.test.cjs",
