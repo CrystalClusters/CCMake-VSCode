@@ -2,7 +2,7 @@
 
 ## 目标
 
-本扩展是 CCMake 两种语言的官方 VS Code 语言支持入口。当前阶段以声明式 VS Code Contribution 为主，已经建立真实 TextMate tokenization 回归测试，并为后续语法扩展和可选 LSP 保留边界。
+本扩展是 CCMake 两种语言的官方 VS Code 语言支持入口。它采用声明式 VS Code Contribution，并包含真实 TextMate tokenization 回归测试，为后续语法扩展和可选 LSP 保留边界。
 
 ## 运行时与入口
 
@@ -32,7 +32,7 @@ syntaxes/
 ```
 
 - 每个语法拥有独立根作用域和独立命名空间。
-- 当前只提供基础词法规则，不是完整语言语法。
+- 语法贡献覆盖词法规则，不构成完整语言解析器。
 - MC 规则侧重配置键、字符串、数字、`@include` 和可嵌套的 `${...}`。
 - MK 规则侧重关键字、函数声明、`@{...}`、运算符、动作和内建调用。
 - 两个文件不通过 `include` 共享 repository，避免语法规则意外混合。
@@ -91,7 +91,7 @@ test/
 - CI 再单独执行严格类型检查、ESLint、Prettier 检查和 VSIX 构建。
 - `scripts/manual-test.mjs` 执行与 CI 对齐的提交前检查，并可启动 Extension Development Host 供人工检查视觉效果。
 
-当前测试不是 VS Code Extension Host 的端到端 UI 测试。后续加入命令或 LSP 时，应增加 Extension Host 测试并保留现有静态回归检查。
+现有测试不启动 VS Code Extension Host。引入命令或 LSP 时，应增加 Extension Host 测试并保留现有静态回归检查。
 
 ## 构建与打包
 
@@ -99,11 +99,11 @@ test/
 - 开发调试：`.vscode/launch.json` 启动 Extension Development Host。
 - 扩展打包：`@vscode/vsce` 依据 `.vscodeignore` 生成 VSIX。
 - `scripts/package-extension.mjs` 从 `package.json.version` 生成文件名，并使用 `yauzl` 直接读取 VSIX，验证运行资源和排除项；缺失 entry、遍历结束和错误路径都会明确 reject 并关闭归档句柄。
-- CI：Node.js 22 上执行类型检查、lint、真实 token 测试和打包，支持 push、PR 与 `workflow_dispatch` 手动触发；只上传构建产物，不发布。
+- CI：Node.js 22 上执行类型检查、lint、真实 token 测试和打包，支持 push、PR 与 `workflow_dispatch` 手动触发，并保存 VSIX artifact。
 
 ## 未来 LSP 集成策略
 
-本阶段不创建 LSP server。后续建议按以下边界演进：
+该扩展不创建 LSP server。引入 LSP 时建议按以下边界演进：
 
 1. 保留 TextMate 作为立即可用的基础高亮，不让 LSP 成为打开文件的前置条件。
 2. 在 `src/lsp/` 放置 Language Client；把独立 Language Server 作为单独进程构建，避免阻塞扩展宿主。

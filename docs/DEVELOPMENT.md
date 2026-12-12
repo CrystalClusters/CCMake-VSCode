@@ -7,7 +7,7 @@
 - VS Code `>=1.90.0`
 - Git
 
-项目当前不要求本机安装 CCMake。扩展只提供语言元数据，不执行 MC/MK。
+使用扩展不要求本机安装 CCMake。扩展只提供语言元数据，不执行 MC/MK。
 
 ## 安装依赖
 
@@ -139,8 +139,6 @@ npx vsce ls
 - source map
 - lock 文件和工具配置
 
-VSIX 发布、Marketplace 凭据和 GitHub Release 不在当前开发流程内。
-
 ## 修改语言资源时的约束
 
 - 不得把 MC 和 MK 合并成一个 Language ID。
@@ -162,4 +160,4 @@ npm test
 npm run package
 ```
 
-CI 只保存 VSIX artifact，不执行 Marketplace 发布，不读取发布 secrets。
+CI 保存验证后的 VSIX artifact，并保持只读权限。
