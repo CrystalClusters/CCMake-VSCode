@@ -69,23 +69,51 @@ try {
     )
     $graphics.FillPolygon($shardBrush, $shardPoints)
 
-    $font = [System.Drawing.Font]::new(
-        "Segoe UI",
-        48,
-        [System.Drawing.FontStyle]::Bold,
-        [System.Drawing.GraphicsUnit]::Pixel
+    # Official CrystalClusters mark, scaled from the Brand repository SVG.
+    $brandScale = 0.64
+    $brandOffsetX = 42
+    $brandOffsetY = 22
+    $shadowBrush = [System.Drawing.SolidBrush]::new(
+        [System.Drawing.Color]::FromArgb(48, 255, 255, 255)
     )
-    $textBrush = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::White)
-    $textFormat = [System.Drawing.StringFormat]::new()
-    $textFormat.Alignment = [System.Drawing.StringAlignment]::Center
-    $textFormat.LineAlignment = [System.Drawing.StringAlignment]::Center
-    $graphics.DrawString(
-        "CC",
-        $font,
-        $textBrush,
-        [System.Drawing.RectangleF]::new(8, 28, 112, 78),
-        $textFormat
+    $whiteBrush = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::White)
+    $brandStem = [System.Drawing.PointF[]]@(
+        [System.Drawing.PointF]::new($brandOffsetX + (152 - 116) * $brandScale, $brandOffsetY),
+        [System.Drawing.PointF]::new(
+            $brandOffsetX + (152 - 116) * $brandScale,
+            $brandOffsetY + (134 - 32) * $brandScale
+        ),
+        [System.Drawing.PointF]::new(
+            $brandOffsetX + (137 - 116) * $brandScale,
+            $brandOffsetY + (160 - 32) * $brandScale
+        ),
+        [System.Drawing.PointF]::new(
+            $brandOffsetX + (137 - 116) * $brandScale,
+            $brandOffsetY
+        )
     )
+    $brandBar = [System.Drawing.PointF[]]@(
+        [System.Drawing.PointF]::new(
+            $brandOffsetX + (165 - 116) * $brandScale,
+            $brandOffsetY + (66 - 32) * $brandScale
+        ),
+        [System.Drawing.PointF]::new(
+            $brandOffsetX + (180 - 116) * $brandScale,
+            $brandOffsetY + (81 - 32) * $brandScale
+        ),
+        [System.Drawing.PointF]::new(
+            $brandOffsetX,
+            $brandOffsetY + (81 - 32) * $brandScale
+        ),
+        [System.Drawing.PointF]::new(
+            $brandOffsetX,
+            $brandOffsetY + (66 - 32) * $brandScale
+        )
+    )
+    $graphics.FillPolygon($shadowBrush, $brandStem)
+    $graphics.FillPolygon($shadowBrush, $brandBar)
+    $graphics.FillPolygon($whiteBrush, $brandStem)
+    $graphics.FillPolygon($whiteBrush, $brandBar)
 
     $accentPen = [System.Drawing.Pen]::new(
         [System.Drawing.Color]::FromArgb(255, 81, 235, 214),
@@ -93,15 +121,14 @@ try {
     )
     $accentPen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
     $accentPen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
-    $graphics.DrawLine($accentPen, 38, 102, 90, 102)
+    $graphics.DrawLine($accentPen, 42, 113, 80, 113)
 
     $bitmap.Save($OutputPath, [System.Drawing.Imaging.ImageFormat]::Png)
 }
 finally {
     if ($accentPen) { $accentPen.Dispose() }
-    if ($textFormat) { $textFormat.Dispose() }
-    if ($textBrush) { $textBrush.Dispose() }
-    if ($font) { $font.Dispose() }
+    if ($whiteBrush) { $whiteBrush.Dispose() }
+    if ($shadowBrush) { $shadowBrush.Dispose() }
     if ($shardBrush) { $shardBrush.Dispose() }
     if ($crystalBrush) { $crystalBrush.Dispose() }
     if ($borderPen) { $borderPen.Dispose() }

@@ -1,0 +1,8 @@
+Copyright (c) 2026 CrystalClusters
+
+The CrystalClusters logo and brand assets may not be used
+to represent unofficial projects without permission.
+
+Source: https://github.com/CrystalClusters/CrystalClusters-Brand
+Revision: 349e34ee31f5c868ce34bd6d360b0404a4a4ce7e
+Used by the official CCMake VS Code language-support project.

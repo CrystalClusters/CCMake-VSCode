@@ -16,7 +16,7 @@ All notable changes to CCMake Language Support are documented in this file.
 - Language configuration files and snippets for both languages.
 - TypeScript extension entry point, npm scripts, and VS Code debug tasks.
 - Architecture, development, manual-testing, release, and authoritative language-specification notes.
-- Marketplace icon, gallery theme, and final VSIX installation checks.
+- Marketplace icon derived from the official CrystalClusters brand mark, gallery theme, and final VSIX installation checks.
 
 ### Changed
 

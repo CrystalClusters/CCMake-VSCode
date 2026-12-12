@@ -30,6 +30,11 @@ test("manifest exposes the expected identity and supported VS Code range", () =>
   assert.deepEqual([...icon.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   assert.equal(icon.readUInt32BE(16), 128);
   assert.equal(icon.readUInt32BE(20), 128);
+  assertRepositoryFile("assets/icon.svg");
+  assertRepositoryFile("assets/brand-logo.svg");
+  const brandLicense = fs.readFileSync(assertRepositoryFile("assets/BRAND_LICENSE.txt"), "utf8");
+  assert.match(brandLicense, /CrystalClusters logo and brand assets/);
+  assert.match(brandLicense, /349e34ee31f5c868ce34bd6d360b0404a4a4ce7e/);
 });
 
 test("MC and MK have independent language, grammar, configuration, and snippet entries", () => {

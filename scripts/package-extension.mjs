@@ -122,6 +122,7 @@ export async function verifyArchive(archivePath = vsixPath) {
     "extension/readme.md",
     "extension/changelog.md",
     "extension/LICENSE.txt",
+    "extension/assets/BRAND_LICENSE.txt",
   ]);
 
   for (const language of packagedManifest.contributes.languages) {
@@ -154,6 +155,8 @@ export async function verifyArchive(archivePath = vsixPath) {
   const forbiddenEntries = [...entries].filter(
     (entry) =>
       forbiddenPrefixes.some((prefix) => entry.startsWith(prefix)) ||
+      entry === "extension/assets/icon.svg" ||
+      entry === "extension/assets/brand-logo.svg" ||
       entry.endsWith(".map") ||
       entry.endsWith("package-lock.json") ||
       entry.endsWith(".gitignore"),
